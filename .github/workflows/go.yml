@@ -29,12 +29,12 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 10
           fetch-tags: true
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version: '1.21.0'
       - name: Tag
@@ -55,9 +55,9 @@ jobs:
       - name: Run Integration Tests
         run: make run-integration-tests
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
-          file: target/coverage.out
+          files: target/coverage.out
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       - name: Build Container
@@ -93,9 +93,9 @@ jobs:
           cat shared-envars.sh
           source shared-envars.sh
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Checkout Cloudformation Template
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: martoc/cloudformation-${{ inputs.workload-type }}
           path: ./cloudformation-template
